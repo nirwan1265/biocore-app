@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<!-- GENERATED from docs/index.html by tools/sync_landing.sh. Edit that file, not this one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioCore: Plan your experiment</title>
+<meta name="description" content="Describe an experiment in plain English. BioCore shows what published studies did, designs it, simulates data whose truth is known, and checks how much of that truth the analysis recovers.">
+<link rel="canonical" href="https://nirwan1265.github.io/BioCore">
+<meta property="og:title" content="BioCore: Plan your experiment">
+<meta property="og:description" content="Design, simulate and analyze an experiment before you run it. Built on study records from over 100,000 open-access papers.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#05081c; --deep:#0a0e2e; --panel:#111640;
+  --violet:#6c5cff; --magenta:#ee2a8c; --cyan:#46e0e8; --lilac:#a98cff;
+  --paper:#eef0ff; --mute:#949cd0; --line:rgba(150,160,255,.16);
+  --shell:min(1180px,calc(100% - 3rem));
+  --fd:'Space Grotesk',system-ui,sans-serif; --fb:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--paper);font:400 17px/1.65 var(--fb);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.shell{width:var(--shell);margin-inline:auto}
+.grad{background:linear-gradient(100deg,var(--violet),var(--magenta) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(5,8,28,.76);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1.5rem;padding:.85rem 0}
+.mark{display:flex;align-items:center;gap:.6rem;font-family:var(--fd);font-weight:700;font-size:1.4rem;
+  text-decoration:none;letter-spacing:-.03em;margin-right:auto}
+.mark svg{width:30px;height:30px;flex:none}
+nav{display:flex;gap:1.9rem;font-size:.95rem;font-weight:500}
+nav a{color:var(--mute);text-decoration:none;transition:color .15s}
+nav a:hover{color:var(--paper)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.62rem 1.3rem;
+  font-family:var(--fd);font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap;
+  transition:transform .15s,box-shadow .15s}
+.pill.solid{background:linear-gradient(100deg,var(--violet),var(--magenta));color:#fff;
+  box-shadow:0 8px 28px -10px var(--magenta)}
+.pill.solid:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px var(--magenta)}
+.pill.ghost{border:1px solid rgba(160,170,255,.42);color:var(--paper)}
+.pill.ghost:hover{border-color:var(--lilac);transform:translateY(-2px)}
+.burger{display:none;background:none;border:0;color:var(--paper);padding:.4rem;cursor:pointer}
+.burger svg{display:block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;text-align:center;padding:5.5rem 0 0;overflow:hidden}
+.beam{position:absolute;inset:-10% -20% auto;height:720px;pointer-events:none;
+  background:
+    radial-gradient(48% 46% at 50% -4%,rgba(108,92,255,.6),transparent 68%),
+    radial-gradient(30% 34% at 34% 16%,rgba(238,42,140,.18),transparent 72%),
+    radial-gradient(28% 32% at 70% 12%,rgba(70,224,232,.13),transparent 72%)}
+.rays{position:absolute;inset:-6rem 0 auto;height:620px;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(107deg,transparent 0 46px,rgba(190,180,255,.09) 46px 48px);
+  -webkit-mask-image:linear-gradient(#000,transparent 72%);mask-image:linear-gradient(#000,transparent 72%)}
+.dot{position:absolute;width:6px;height:6px;border-radius:50%;opacity:.8}
+.hero .shell{position:relative}
+.badge{display:inline-block;border:1px solid rgba(160,170,255,.38);border-radius:999px;
+  padding:.5rem 1.35rem;font-family:var(--fd);font-weight:500;font-size:1rem;
+  background:rgba(108,92,255,.1);margin-bottom:1.6rem}
+h1{font-size:clamp(2.1rem,7.6vw,5.1rem);line-height:1.04}
+.hero p.sub{max-width:40rem;margin:1.5rem auto 0;color:var(--mute);font-size:1.1rem}
+.cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:2.3rem}
+.cta .pill{padding:.85rem 1.8rem;font-size:1.02rem}
+.tag{position:absolute;top:13rem;font-family:var(--fd);font-weight:500;font-size:.92rem;
+  border-radius:999px;padding:.6rem 1.15rem;white-space:nowrap}
+.tag.l{left:0;transform:rotate(-7deg);border:1px solid rgba(70,224,232,.4);
+  background:rgba(70,224,232,.08);color:#b6f4f8}
+.tag.r{right:0;transform:rotate(7deg);border:1px solid rgba(238,42,140,.42);
+  background:rgba(238,42,140,.1);color:#ffc3e2}
+.tag.l2{left:2%;top:.8rem;transform:rotate(5deg);border:1px solid rgba(108,92,255,.42);
+  background:rgba(108,92,255,.1);color:#cdc4ff}
+.tag.r2{right:2%;top:.2rem;transform:rotate(-6deg);border:1px solid rgba(157,140,255,.38);
+  background:rgba(157,140,255,.08);color:#d8d0ff}
+.tag.l3{left:0;top:20rem;transform:rotate(-4deg);border:1px solid rgba(255,196,107,.38);
+  background:rgba(255,196,107,.08);color:#ffe0ab}
+.tag.r3{right:0;top:20.8rem;transform:rotate(5deg);border:1px solid rgba(70,224,232,.3);
+  background:rgba(70,224,232,.06);color:#9fe6ec}
+
+/* ---------- steps strip ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:4.5rem;padding-bottom:1.5rem}
+.step{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);
+  box-shadow:0 30px 70px -40px #000}
+.steps .step:nth-child(2){transform:translateY(-1.6rem)}
+.step figcaption{display:flex;align-items:baseline;gap:.55rem;padding:.8rem 1.1rem;white-space:nowrap;
+  font-family:var(--fd);font-weight:600;font-size:.95rem;border-bottom:1px solid var(--line)}
+.step b{font-family:var(--fb);font-weight:400;font-size:.82rem;color:var(--mute);margin-left:auto}
+.step img{display:block;width:100%;height:210px;object-fit:cover;object-position:top left}
+.num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;
+  font-size:.74rem;color:#fff;background:linear-gradient(135deg,var(--violet),var(--magenta))}
+
+/* ---------- sections, each its own wash ---------- */
+section{position:relative;padding:6rem 0;border-top:1px solid var(--line)}
+section::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 58% at var(--gx,50%) 0%,var(--g1) 0,transparent 68%),
+             radial-gradient(48% 46% at var(--gx2,85%) 100%,var(--g2) 0,transparent 72%)}
+section>.shell{position:relative}
+#suite{--g1:rgba(108,92,255,.17);--g2:rgba(238,42,140,.1);--gx:28%}
+#services{--g1:rgba(238,42,140,.13);--g2:rgba(70,224,232,.1);--gx:72%;--gx2:18%}
+#about{--g1:rgba(70,224,232,.1);--g2:rgba(108,92,255,.16);--gx:40%}
+#contact{--g1:rgba(108,92,255,.2);--g2:rgba(238,42,140,.16);--gx:50%;--gx2:50%}
+.eyebrow{font-family:var(--fd);font-weight:600;font-size:.84rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--lilac);margin-bottom:.9rem}
+h2{font-size:clamp(2rem,4.2vw,2.9rem);line-height:1.1;max-width:22ch}
+.lede{color:var(--mute);max-width:52ch;margin-top:1.1rem}
+
+/* ---------- suite cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:3rem}
+.card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:1.6rem;padding:1.25rem 1.5rem}
+.card.wide h3{flex:none;font-size:1.15rem}
+.card.wide p{flex:1}
+@media (max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.5rem 1.4rem;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  display:flex;flex-direction:column;gap:.55rem;transition:border-color .18s,transform .18s}
+.card::after{content:"";position:absolute;inset:-1px -1px auto;height:3px;border-radius:16px 16px 0 0;
+  background:linear-gradient(90deg,var(--c1),var(--c2))}
+.card:hover{border-color:rgba(169,140,255,.45);transform:translateY(-3px)}
+.card h3{font-size:1.3rem}
+.card p{color:var(--mute);font-size:.96rem;flex:1}
+.card .repo{font-family:var(--fd);font-weight:600;font-size:.88rem;color:var(--lilac);text-decoration:none}
+.card .repo:hover{color:var(--paper)}
+.soon{font-family:var(--fd);font-weight:600;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;align-self:flex-start}
+
+/* ---------- model tiers ---------- */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.1rem;margin-top:3rem}
+.tier{border:1px solid var(--line);border-radius:18px;padding:1.9rem 1.7rem;background:rgba(10,14,46,.6);
+  display:flex;flex-direction:column;gap:.75rem}
+.tier.lit{border-color:rgba(238,42,140,.42);background:
+  linear-gradient(180deg,rgba(238,42,140,.12),rgba(108,92,255,.07))}
+.size{font-family:var(--fd);font-weight:700;font-size:2.3rem;line-height:1}
+.tier h3{font-size:1.18rem}
+.tier p{color:var(--mute);font-size:.96rem;flex:1}
+.who{font-size:.86rem;font-weight:600;font-family:var(--fd);padding-top:.7rem;border-top:1px solid var(--line)}
+.free{color:var(--cyan)} .ask{color:var(--magenta)}
+.note{margin-top:2.2rem;color:var(--mute);font-size:.95rem;max-width:58ch}
+
+/* ---------- about + contact ---------- */
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:4rem;align-items:start}
+.who-card{border:1px solid var(--line);border-radius:18px;padding:2rem;background:rgba(17,22,64,.6)}
+.who-card .mono{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;
+  font-family:var(--fd);font-weight:700;font-size:1.5rem;color:#fff;margin-bottom:1.2rem;
+  background:linear-gradient(135deg,var(--violet),var(--magenta))}
+.who-card .name{font-family:var(--fd);font-weight:700;font-size:1.6rem}
+.who-card .role{color:var(--lilac);font-size:.98rem;margin-top:.3rem}
+.who-card dl{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.1rem;margin:1.5rem 0 0;font-size:.94rem}
+.who-card dt{color:var(--mute)} .who-card dd{margin:0}
+.prose p+p{margin-top:1.1rem}
+.prose{color:var(--mute)}
+.prose strong{color:var(--paper);font-weight:600}
+#contact{text-align:center}
+#contact h2{margin-inline:auto}
+#contact .lede{margin-inline:auto}
+footer{border-top:1px solid var(--line);padding:2.5rem 0;font-size:.9rem;color:var(--mute)}
+.frow{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
+.frow a{text-decoration:none}
+.frow a:hover{color:var(--paper)}
+.frow .sp{margin-left:auto}
+
+@media (max-width:900px){
+  :root{--shell:calc(100% - 2.2rem)}
+  nav{display:none}
+  nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--deep);border-bottom:1px solid var(--line);padding:.5rem 1.1rem 1.1rem}
+  nav.open a{padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .burger{display:block;order:3}
+  header .pill.solid{order:2;padding:.5rem 1rem;font-size:.88rem}
+  .bar{position:relative}
+  .tag{display:none}
+  .cards{grid-template-columns:1fr}
+  .card.wide{flex-direction:column;align-items:flex-start;gap:.55rem}
+  .steps{grid-template-columns:1fr;margin-top:3.5rem}
+  .steps .step:nth-child(2){transform:none}
+  .split{grid-template-columns:1fr;gap:2.4rem}
+  section{padding:4.5rem 0}
+  .hero{padding-top:3.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="shell bar">
+    <a class="mark" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6c5cff"/><stop offset="1" stop-color="#ee2a8c"/></linearGradient></defs>
+        <rect x="3" y="3" width="26" height="26" rx="8" fill="none" stroke="url(#m)" stroke-width="2.2"/>
+        <circle cx="16" cy="16" r="3.6" fill="url(#m)"/>
+        <circle cx="16" cy="8.4" r="1.9" fill="#46e0e8"/><circle cx="23.6" cy="16" r="1.9" fill="#a98cff"/>
+        <circle cx="16" cy="23.6" r="1.9" fill="#ee2a8c"/><circle cx="8.4" cy="16" r="1.9" fill="#6c5cff"/>
+      </svg>BioCore</a>
+    <nav id="nav">
+      <a href="#top">Home</a>
+      <a href="#suite">The Suite</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="pill solid" href="https://nirwantandukar-biocore.share.connect.posit.cloud/?app=1" data-app>Try For Free ↗</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M4 8h18M4 13h18M4 18h12"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="beam"></div><div class="rays"></div>
+  <span class="dot" style="left:7%;top:28%;background:#46e0e8"></span>
+  <span class="dot" style="left:16%;top:52%;background:#ee2a8c"></span>
+  <span class="dot" style="left:88%;top:22%;background:#a98cff"></span>
+  <span class="dot" style="left:94%;top:48%;background:#6c5cff"></span>
+  <span class="dot" style="left:33%;top:14%;background:#ee2a8c;opacity:.5"></span>
+  <span class="dot" style="left:72%;top:60%;background:#46e0e8;opacity:.5"></span>
+  <div class="shell">
+    <span class="tag l2">Plan your experiment</span>
+    <span class="tag r2">Power, not guesswork</span>
+    <span class="tag l">Randomized layout</span>
+    <span class="tag r">Truth you can check</span>
+    <span class="tag l3">Simulated before you run it</span>
+    <span class="tag r3">A pot is not a replicate</span>
+    <span class="badge">Elevate Your Experiments</span>
+    <h1>Plan Your Experiment<br>Through <span class="grad">BioCore</span></h1>
+    <p class="sub">Describe the study in plain English. BioCore shows what published work actually did,
+      turns it into a design, simulates data whose true effects it planted, and checks how much of that
+      truth the analysis gets back, before you spend a single sample.</p>
+    <div class="cta">
+      <a class="pill solid" href="https://nirwantandukar-biocore.share.connect.posit.cloud/?app=1" data-app>Try It Free →</a>
+      <a class="pill ghost" href="#contact">Request a Demo →</a>
+    </div>
+  </div>
+  <div class="shell steps">
+    <figure class="step">
+      <figcaption><span class="num">1</span>Design<b>layout &amp; model</b></figcaption>
+      <img src="img/step_design.png" alt="The design step: factors, model, randomized layout and sample sheet" loading="lazy">
+    </figure>
+    <figure class="step">
+      <figcaption><span class="num">2</span>Simulate<b>known effects</b></figcaption>
+      <img src="img/step_simulate.png" alt="The simulate step: what was planted and the simulated outcome by group" loading="lazy">
+    </figure>
+    <figure class="step">
+      <figcaption><span class="num">3</span>Analyze<b>vs the truth</b></figcaption>
+      <img src="img/step_analyze.png" alt="The analyze step: planted against recovered effects and a recovery table" loading="lazy">
+    </figure>
+  </div>
+</div>
+
+<section id="suite">
+  <div class="shell">
+    <p class="eyebrow">The Suite</p>
+    <h2>Four tools around one study folder.</h2>
+    <p class="lede">Each does one job and writes into the same folder, so the design that was planned is
+      the design that gets simulated and the design that gets analysed. Each one is its own repository.</p>
+    <div class="cards">
+      <article class="card" style="--c1:#6c5cff;--c2:#a98cff">
+        <h3>Biodes</h3>
+        <p>Plain English into a defensible design: experimental unit, blocking, a randomized layout,
+          the model and the analysis goal. Anything your text does not say is filled with a stated
+          default and listed on the page.</p>
+        <a class="repo" href="https://github.com/nirwan1265/BioDesignGPT">BioDesignGPT ↗</a>
+      </article>
+      <article class="card" style="--c1:#46e0e8;--c2:#6c5cff">
+        <h3>Simitall</h3>
+        <p>The design into data, with the effects it planted written down. Breeding populations,
+          assays and repeated measures. The truth file is the point, because it is what the
+          analysis is then scored against.</p>
+        <a class="repo" href="https://github.com/nirwan1265/simitall">simitall ↗</a>
+      </article>
+      <article class="card" style="--c1:#ee2a8c;--c2:#a98cff">
+        <h3>Bioana</h3>
+        <p>The data through published analysis packages, then scored: what was planted, what came
+          back, what was missed. A design that cannot recover its own planted effect will not
+          recover a real one.</p>
+        <a class="repo" href="https://github.com/nirwan1265/Bioana">Bioana ↗</a>
+      </article>
+      <article class="card" style="--c1:#a98cff;--c2:#ee2a8c">
+        <h3>BioCore</h3>
+        <p>The app the three run inside, and the literature advisor: study records read from about
+          100,000 open-access papers, grouped into routes, with a design draft for Biodes and every
+          quote checked word-for-word.</p>
+        <a class="repo" href="https://github.com/nirwan1265/BioCore">BioCore ↗</a>
+      </article>
+      <article class="card wide" style="--c1:#2d3470;--c2:#46e0e8">
+        <h3>Biopaint</h3>
+        <p>Figures straight from the study folder, in the shape journals ask for.</p>
+        <span class="soon">In progress</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="shell">
+    <p class="eyebrow">Services</p>
+    <h2>Three models, two of them free.</h2>
+    <p class="lede">A language model gathers what you meant and explains the alternatives.
+      Deterministic statistical code does the power calculations, the randomization and the simulation,
+      so the numbers are not a model's opinion.</p>
+    <div class="tiers">
+      <div class="tier">
+        <span class="size grad">1.5B</span>
+        <h3>Intent model</h3>
+        <p>Reads your question into an analysis goal and its factors, and shows which of your words it
+          read them from. Runs on a free Hugging Face Space and is always on.</p>
+        <p class="who free">Free · no sign-up</p>
+      </div>
+      <div class="tier lit">
+        <span class="size grad">Gemini</span>
+        <h3>Literature advisor, trial</h3>
+        <p>Reads the study records behind over 100,000 open-access papers, groups them into routes you
+          can compare, and drafts the design for each. Every study, quote and number is checked against
+          the record it came from.</p>
+        <p class="who free">Free with your own Google key</p>
+      </div>
+      <div class="tier">
+        <span class="size grad">7B + 72B</span>
+        <h3>Full advisor</h3>
+        <p>The same papers, read by a fine-tuned 7B reader and judged and planned by Qwen2.5-72B on a
+          GPU cluster. It keeps more routes, drops fewer studies and writes better plans.</p>
+        <p class="who ask">On request. Get in touch</p>
+      </div>
+    </div>
+    <p class="note"><strong>A plan, not an approval.</strong> BioCore produces a planning recommendation. A final
+      design still wants your own judgement, and for animal or clinical work it wants a statistician, a
+      veterinarian and your institutional review (IACUC or IRB) before anything starts.</p>
+    <p class="note" style="margin-top:1rem">What the models never do is invent a replicate count. Replicates follow from the
+      outcome, the effect you want to detect, the variability, the experimental unit, the blocking and
+      what you can actually afford, and BioCore asks you for the ones it cannot read.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="shell split">
+    <div class="who-card">
+      <div class="mono" aria-hidden="true">NT</div>
+      <p class="name">Nirwan Tandukar</p>
+      <p class="role">PhD, Genetics and Genomics</p>
+      <dl>
+        <dt>Institution</dt><dd>NC State University</dd>
+        <dt>Code</dt><dd><a class="repo" href="https://github.com/nirwan1265">github.com/nirwan1265 ↗</a></dd>
+        <dt>LinkedIn</dt><dd><a class="repo" href="https://www.linkedin.com/in/nirwan-tandukar-290108b0/">nirwan-tandukar ↗</a></dd>
+      </dl>
+    </div>
+    <div>
+      <p class="eyebrow">About Us</p>
+      <h2>Built because the design is decided before the data exists.</h2>
+      <div class="prose" style="margin-top:1.4rem">
+        <p>I am Nirwan Tandukar, a PhD in Genetics and Genomics from NC State University. Are you tired of
+          planning experiments? You do something, and two years later you realise the whole setup was
+          wrong. By then you are too far in to start over.</p>
+        <p>Most of what goes wrong in an experiment is settled at the planning stage: <strong>the wrong
+          experimental unit, subsamples counted as replicates, a layout that confounds the treatment with
+          the bench it sat on</strong>. By the time the data arrives, none of it can be fixed.</p>
+        <p>BioCore is the tool I wanted for that stage. It reads what published studies did, helps you see
+          your own plan and where it is weak, and turns one of those routes into an actual experimental
+          design you can edit. You can then <strong>test that design before you run it</strong>: simulate
+          data with effects you planted, analyse it, and see how much came back.</p>
+        <p>It is a planning tool, not an approval. A final design still wants your own judgement. It works
+          across a wide range of analyses and organisms, and the model keeps being updated with new
+          techniques, organisms and papers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="shell">
+    <p class="eyebrow">Contact</p>
+    <h2>Need the bigger model?</h2>
+    <p class="lede">The trial advisor runs on Gemini with your own free key. The full advisor, a 7B
+      reader and a Qwen2.5-72B judge over the same papers, runs on a GPU cluster, and I open it up on
+      request. Tell me the organism and the question you are planning and I will set it up.</p>
+    <div class="cta">
+      <a class="pill solid" target="_top" href="mailto:tandukar.nirwan@gmail.com?subject=BioCore%3A%20request%20the%20full%20advisor&amp;body=Organism%3A%0AQuestion%20I%20am%20planning%3A%0AWhat%20I%20can%20measure%3A%0A">Request a Demo →</a>
+      <a class="pill ghost" href="https://nirwantandukar-biocore.share.connect.posit.cloud/?app=1" data-app>Open BioCore →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="shell frow">
+    <span>BioCore: design, simulate, analyze.</span>
+    <a href="https://github.com/nirwan1265/BioCore">GitHub</a>
+    <a href="https://huggingface.co/spaces/nirwan1265/biodes-intent">Intent model</a>
+    <a href="mailto:tandukar.nirwan@gmail.com">Email</a>
+    <span class="sp">© 2026 Nirwan Tandukar</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('burger'), n=document.getElementById('nav');
+  b.addEventListener('click',function(){
+    var open=n.classList.toggle('open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+  });
+  n.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}
+  });
+  // This page is also the app's first screen, shown in a frame. Framed, the ways in dismiss that frame;
+  // standalone they follow their href into the app. One file, both jobs.
+  var framed = window.parent !== window;
+  // tell the app this page really is here: a frame that failed to load still fires onload, so its own
+  // word is the only thing that distinguishes it from an error page
+  if(framed) window.parent.postMessage('biocore:ready','*');
+  document.querySelectorAll('[data-app]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(framed){ e.preventDefault(); window.parent.postMessage('biocore:enter','*'); }
+    });
+  });
+  if(framed) document.querySelectorAll('footer a[href^="http"], .card .repo').forEach(function(a){ a.target='_top'; });
+})();
+</script>
+</body>
+</html>
