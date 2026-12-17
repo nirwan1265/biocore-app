@@ -258,8 +258,12 @@ composer <- div(class = "composer",
       div(class = "opt", tags$label(`for` = "seed", "Seed"), numericInput("seed", NULL, 2026, min = 1, step = 1)),
       # who reads the question: the Biodes intent model (free, the default) or Google's Gemini (free tier, a key);
       # either answer goes through the same checks in Biodes. A bigger Biodes model is available from the author.
-      div(class = "opt", selectInput("reader", NULL, width = "250px", selectize = FALSE, choices = c(
-        "Reader: Biodes model (free)" = "biodes", "Reader: Google Gemini" = "gemini"))),
+      # Gemini first and selected: it reads a question better, and run_design() already falls back to the
+      # Biodes reader on a bad key, exhausted quota or no network, so defaulting to it costs nothing when it
+      # is unavailable. Someone arriving without changing anything should meet the better of the two.
+      div(class = "opt", selectInput("reader", NULL, width = "250px", selectize = FALSE,
+        selected = "gemini", choices = c(
+        "Reader: Google Gemini" = "gemini", "Reader: Biodes model (free)" = "biodes"))),
       div(class = "opt", tags$a(class = "reader-more", href = sprintf("mailto:%s?subject=BioCore%%20bigger%%20model",
         Sys.getenv("BIOCORE_REPORT_EMAIL", "tandukar.nirwan@gmail.com")), "Better reader (7B model): contact the author")),
       conditionalPanel("input.reader == 'gemini'", class = "opt reader-key",
@@ -420,8 +424,12 @@ server <- function(input, output, session) {
     rv$a <- NULL; rv$err <- NULL; rv$book <- NULL; rv$spec <- NULL; rv$sim <- NULL; rv$res <- NULL; rv$step <- 0
     if (!nzchar(trimws(input$q %||% ""))) { rv$lit <- NULL; rv$err <- "Type a research question first."; return() }
     run_lit()
-    # no routes to choose from (the advisor failed or found none): design from the question at once
-    if (!is.null(rv$lit$error) || !length(rv$lit$summary$routes)) {
+    # Only when the advisor could not answer at all. No routes is an ANSWER -- since v4.42 it means nothing in
+    # the pack supports the question, and the advisor has said what it needs instead. Running Biodes here
+    # undid that: under an honest "I cannot design this yet" the app printed a design anyway, from its own
+    # defaults, and for a question naming no organism those defaults are plant root traits. The "Design it
+    # from my question" button on the Start from scratch tab still does it, which is where that choice belongs.
+    if (!is.null(rv$lit$error)) {
       if (is.null(rv$lit$need_key)) run_design(input$defaults)
     }
   })
